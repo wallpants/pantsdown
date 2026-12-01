@@ -47,7 +47,7 @@
     "@types/katex": "^0.16.8",
     "husky": "^9.1.7",
     "oxfmt": "^0.79.0",
-    "oxlint": "^1.94.0",
+    "oxlint": "^1.95.0",
     "oxlint-tsgolint": "^7.0.2007",
     "semantic-release": "^26.0.1",
     "typescript": "7.0.2"
