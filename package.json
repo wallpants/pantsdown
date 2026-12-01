@@ -42,7 +42,7 @@
   "devDependencies": {
     "@commitlint/cli": "^21.2.4",
     "@commitlint/config-conventional": "^21.2.4",
-    "@happy-dom/global-registrator": "^20.14.6",
+    "@happy-dom/global-registrator": "^21.0.4",
     "@types/bun": "^1.4.5",
     "@types/katex": "^0.16.8",
     "husky": "^9.1.7",
