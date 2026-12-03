@@ -1,7 +1,13 @@
 import { type Lexer } from "./lexer.ts";
 import { inline } from "./rules/inline.ts";
 import { other } from "./rules/other.ts";
-import { type HTMLAttrs, type PantsdownConfig, type SourceMap, type Tokens } from "./types.ts";
+import {
+   type HTMLAttrs,
+   type PantsdownConfig,
+   type SourceMap,
+   type Token,
+   type Tokens,
+} from "./types.ts";
 
 /**
  * Helpers
@@ -17,6 +23,17 @@ const getEscapeReplacement = (ch: string) => escapeReplacements[ch]!;
 
 // look into using Bun's Bun.escapeHTML()
 // https://bun.sh/docs/api/utils#bun-escapehtml
+/**
+ * A token's child tokens, if it has any. Kept out of line on purpose: this
+ * package ships its source, so consumers type-check it under their own
+ * tsconfig, and without `exactOptionalPropertyTypes` an inline
+ * `"tokens" in token` leaves `Text.tokens` possibly undefined. The declared
+ * return type holds under either setting.
+ */
+export function childTokens(token: Token): Token[] | undefined {
+   return "tokens" in token ? token.tokens : undefined;
+}
+
 export function escape(html: string, encode?: boolean) {
    if (encode) {
       if (other.escapeTest.test(html)) {

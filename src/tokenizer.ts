@@ -4,6 +4,7 @@ import { inline } from "./rules/inline.ts";
 import { other } from "./rules/other.ts";
 import { type Links, type Token, type Tokens } from "./types.ts";
 import {
+   childTokens,
    ALERTS,
    cachedLastPossibleDelCloserIndex,
    cachedLastPossibleEmStrongCloserIndex,
@@ -624,7 +625,7 @@ export class Tokenizer {
                   ) {
                      firstToken.raw = checkboxToken.raw + firstToken.raw;
                      firstToken.text = checkboxToken.raw + firstToken.text;
-                     firstToken.tokens.unshift(checkboxToken);
+                     childTokens(firstToken)?.unshift(checkboxToken);
                   } else {
                      item.tokens.unshift({
                         type: "paragraph",
