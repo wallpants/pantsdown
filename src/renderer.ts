@@ -8,6 +8,7 @@ import { other } from "./rules/other.ts";
 import { type HTMLAttrs, type SourceMap, type Token, type Tokens } from "./types.ts";
 import {
    addGithubImageStyles,
+   childTokens,
    cleanUrl,
    escape,
    fixHtmlLocalImageHref,
@@ -27,8 +28,9 @@ function imageTextTokens(tokens: Token[]): Token[] {
       if (token.type === "codespan" || token.type === "escape") {
          return { ...token, text: escape(token.text, true) };
       }
-      if ("tokens" in token) {
-         return { ...token, tokens: imageTextTokens(token.tokens) };
+      const children = childTokens(token);
+      if (children) {
+         return { ...token, tokens: imageTextTokens(children) };
       }
       return token;
    });
@@ -305,8 +307,9 @@ export class Renderer {
    }
 
    text(token: Tokens["Text"] | Tokens["Escape"] | Tokens["Tag"]): string {
-      return "tokens" in token
-         ? this.parser.parseInline(token.tokens)
+      const children = childTokens(token);
+      return children
+         ? this.parser.parseInline(children)
          : "escaped" in token && token.escaped
            ? token.text
            : escape(token.text);
